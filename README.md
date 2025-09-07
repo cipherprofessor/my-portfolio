@@ -2,7 +2,7 @@
 
 A modern, futuristic Web3-inspired portfolio website built with Next.js 14, TypeScript, and Framer Motion. This comprehensive guide documents the entire development process, design language, architecture decisions, and implementation details.
 
-## Table of Contents Are Here
+## Table of Contents Are Here Now
 
 - [Project Overview](#project-overview)
 - [Design Language & Philosophy](#design-language--philosophy)
