@@ -1,0 +1,17 @@
+.progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b35, #4a90e2, #ffd700);
+  transform-origin: 0%;
+  z-index: 9999;
+  box-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+  transition: box-shadow 0.3s ease;
+
+  :global(.light) & {
+    background: linear-gradient(90deg, #ff8c5a, #60a5fa, #ffd700);
+    box-shadow: 0 2px 10px rgba(255, 140, 90, 0.4);
+  }
+}

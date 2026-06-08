@@ -1,10 +1,12 @@
 import { clsx, type ClassValue } from 'clsx'
+import { twMerge } from 'tailwind-merge'
 
 /**
- * Utility function to combine CSS classes
+ * Utility function to combine CSS classes with Tailwind merge
+ * Properly handles Tailwind class precedence and conflicts
  */
 export function cn(...inputs: ClassValue[]) {
-  return clsx(inputs)
+  return twMerge(clsx(inputs))
 }
 
 /**
@@ -297,4 +299,85 @@ export const device = {
   isTablet: (): boolean => /iPad|Android(?!.*Mobile)/i.test(navigator.userAgent),
   isDesktop: (): boolean => !device.isMobile() && !device.isTablet(),
   isTouchDevice: (): boolean => 'ontouchstart' in window || navigator.maxTouchPoints > 0
+}
+
+/**
+ * Animation and 3D utilities
+ */
+
+/**
+ * Clamp a number between min and max
+ */
+export function clamp(value: number, min: number, max: number): number {
+  return Math.min(Math.max(value, min), max)
+}
+
+/**
+ * Linear interpolation between two values
+ */
+export function lerp(start: number, end: number, amount: number): number {
+  return start + (end - start) * amount
+}
+
+/**
+ * Map a value from one range to another
+ */
+export function mapRange(
+  value: number,
+  inMin: number,
+  inMax: number,
+  outMin: number,
+  outMax: number
+): number {
+  return ((value - inMin) * (outMax - outMin)) / (inMax - inMin) + outMin
+}
+
+/**
+ * Ease in/out cubic easing function
+ */
+export function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+}
+
+/**
+ * Ease out cubic easing function
+ */
+export function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3)
+}
+
+/**
+ * Get random number between min and max
+ */
+export function randomBetween(min: number, max: number): number {
+  return Math.random() * (max - min) + min
+}
+
+/**
+ * Get random item from array
+ */
+export function randomItem<T>(array: T[]): T {
+  return array[Math.floor(Math.random() * array.length)]
+}
+
+/**
+ * Check if user prefers reduced motion
+ */
+export function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+/**
+ * Get responsive particle count based on device performance
+ */
+export function getResponsiveParticleCount(): number {
+  if (typeof window === 'undefined') return 1000
+
+  const width = window.innerWidth
+
+  if (width < 768) return 500      // Mobile
+  if (width < 1024) return 1000    // Tablet
+  if (width < 1920) return 2000    // Desktop
+  return 3000                       // Large screens
 }

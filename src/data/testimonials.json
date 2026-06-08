@@ -1,0 +1,141 @@
+{
+  "testimonials": [
+    {
+      "id": 1,
+      "clientName": "Sarah Johnson",
+      "role": "CTO",
+      "company": "TechVentures Inc",
+      "companyLogo": "/logos/techventures.svg",
+      "avatar": "/avatars/sarah-johnson.jpg",
+      "quote": "Mohsin's expertise in full-stack development and blockchain architecture was instrumental in launching our DeFi platform. His clean architecture approach and attention to security detail exceeded all our expectations. The code quality and documentation were exceptional.",
+      "rating": 5,
+      "projectId": 1,
+      "projectName": "CyberFort Nexus SDK",
+      "date": "2024-10-15",
+      "featured": true,
+      "tags": ["Go", "TypeScript", "Architecture", "Blockchain"]
+    },
+    {
+      "id": 2,
+      "clientName": "Raj Patel",
+      "role": "Product Manager",
+      "company": "EduTech Solutions",
+      "companyLogo": "/logos/edutech.svg",
+      "avatar": "/avatars/raj-patel.jpg",
+      "quote": "The Academy LMS platform Mohsin built transformed our online education delivery. The multi-tenant architecture scales beautifully, and the virtual labs integration is world-class. We went from concept to production in record time.",
+      "rating": 5,
+      "projectId": 3,
+      "projectName": "CyberFort Academy LMS",
+      "date": "2024-09-22",
+      "featured": true,
+      "tags": ["Full Stack", "LMS", "Multi-tenant", "Go"]
+    },
+    {
+      "id": 3,
+      "clientName": "Emily Chen",
+      "role": "Founder & CEO",
+      "company": "CodeCraft Academy",
+      "companyLogo": "/logos/codecraft.svg",
+      "avatar": "/avatars/emily-chen.jpg",
+      "quote": "Working with Mohsin on our school management system was a game-changer. His ability to deliver enterprise-grade features on a budget was remarkable. The system handles 1000+ students without breaking a sweat.",
+      "rating": 5,
+      "projectId": 9,
+      "projectName": "NeoEduSuite",
+      "date": "2024-08-10",
+      "featured": true,
+      "tags": ["React", "PostgreSQL", "SaaS"]
+    },
+    {
+      "id": 4,
+      "clientName": "Michael Torres",
+      "role": "Lead Developer",
+      "company": "CyberSec Labs",
+      "companyLogo": "/logos/cybersec.svg",
+      "avatar": "/avatars/michael-torres.jpg",
+      "quote": "Mohsin's work on our CTF platform was outstanding. The challenge isolation with Docker and nsjail is rock-solid. His understanding of security best practices is evident in every line of code.",
+      "rating": 5,
+      "projectId": 5,
+      "projectName": "CyberFort CTF",
+      "date": "2024-11-20",
+      "featured": false,
+      "tags": ["Docker", "Security", "Go"]
+    },
+    {
+      "id": 5,
+      "clientName": "Aisha Mohammed",
+      "role": "Technical Director",
+      "company": "CloudNine Systems",
+      "companyLogo": "/logos/cloudnine.svg",
+      "avatar": "/avatars/aisha-mohammed.jpg",
+      "quote": "The examination system Mohsin delivered exceeded all expectations. Real-time proctoring, secure question management, and detailed analytics all work flawlessly. Our assessment quality has improved dramatically.",
+      "rating": 5,
+      "projectId": 4,
+      "projectName": "Examination System",
+      "date": "2024-07-15",
+      "featured": false,
+      "tags": ["Real-time", "WebSockets", "Security"]
+    },
+    {
+      "id": 6,
+      "clientName": "David Kim",
+      "role": "Engineering Manager",
+      "company": "FinTech Innovations",
+      "companyLogo": "/logos/fintech.svg",
+      "avatar": "/avatars/david-kim.jpg",
+      "quote": "Mohsin's blockchain expertise helped us launch our certification platform on time and under budget. His attention to gas optimization and smart contract security was impressive.",
+      "rating": 5,
+      "projectId": 7,
+      "projectName": "CyberFort CertChain",
+      "date": "2024-06-30",
+      "featured": false,
+      "tags": ["Blockchain", "Solidity", "Smart Contracts"]
+    }
+  ],
+  "companies": [
+    {
+      "id": 1,
+      "name": "TechVentures Inc",
+      "logo": "/logos/techventures.svg",
+      "website": "https://techventures.example.com"
+    },
+    {
+      "id": 2,
+      "name": "EduTech Solutions",
+      "logo": "/logos/edutech.svg",
+      "website": "https://edutech.example.com"
+    },
+    {
+      "id": 3,
+      "name": "CodeCraft Academy",
+      "logo": "/logos/codecraft.svg",
+      "website": "https://codecraft.example.com"
+    },
+    {
+      "id": 4,
+      "name": "CyberSec Labs",
+      "logo": "/logos/cybersec.svg",
+      "website": "https://cybersec.example.com"
+    },
+    {
+      "id": 5,
+      "name": "CloudNine Systems",
+      "logo": "/logos/cloudnine.svg",
+      "website": "https://cloudnine.example.com"
+    },
+    {
+      "id": 6,
+      "name": "FinTech Innovations",
+      "logo": "/logos/fintech.svg",
+      "website": "https://fintech.example.com"
+    }
+  ],
+  "stats": {
+    "totalTestimonials": 6,
+    "averageRating": 5.0,
+    "happyClients": 12,
+    "projectsCompleted": 9,
+    "technologiesMastered": 25,
+    "linesOfCode": "250000+",
+    "yearsOfExperience": 5
+  }
+}

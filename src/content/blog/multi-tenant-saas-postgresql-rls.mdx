@@ -1,0 +1,269 @@
+---
+title: "Building a Multi-Tenant SaaS Architecture with PostgreSQL RLS"
+description: "A deep dive into implementing secure multi-tenant architecture using PostgreSQL Row-Level Security, subdomain routing, and complete data isolation for enterprise SaaS platforms."
+date: "2025-12-15"
+category: "architecture"
+tags: ["PostgreSQL", "Multi-Tenancy", "SaaS", "Database Design", "Security", "Row-Level Security"]
+featured: true
+published: true
+coverImage: "/images/blog/multi-tenant-architecture.jpg"
+author:
+  name: "Mohsin Manzoor"
+  avatar: "/images/avatar.jpg"
+---
+
+When building CyberFort Academy LMS and NeoEduSuite, one of the most critical architectural decisions was how to implement multi-tenancy. With complete data isolation being a hard requirement for enterprise customers, I needed a solution that was both secure and performant.
+
+## The Challenge
+
+Traditional multi-tenant approaches often fall into two camps:
+
+1. **Separate databases per tenant** - Maximum isolation but expensive and complex to manage at scale
+2. **Shared database with tenant ID column** - Cost-effective but requires careful application-level filtering
+
+I needed something that offered the security of option 1 with the efficiency of option 2.
+
+## The Solution: PostgreSQL Row-Level Security
+
+PostgreSQL's Row-Level Security (RLS) provides database-level tenant isolation within a shared schema. Here's how I implemented it:
+
+### 1. Tenant Context Management
+
+First, set up a way to track the current tenant in each database session:
+
+```sql
+-- Create a function to set the current tenant
+CREATE OR REPLACE FUNCTION set_current_tenant(tenant_id UUID)
+RETURNS void AS $$
+BEGIN
+  PERFORM set_config('app.current_tenant_id', tenant_id::text, false);
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+-- Create a function to get the current tenant
+CREATE OR REPLACE FUNCTION get_current_tenant()
+RETURNS UUID AS $$
+BEGIN
+  RETURN current_setting('app.current_tenant_id', true)::UUID;
+EXCEPTION
+  WHEN others THEN
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql STABLE;
+```
+
+### 2. Enable RLS on Tables
+
+For each multi-tenant table, enable RLS and create policies:
+
+```sql
+-- Example: courses table
+CREATE TABLE courses (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  -- ... other columns
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Enable RLS
+ALTER TABLE courses ENABLE ROW LEVEL SECURITY;
+
+-- Create policy for SELECT
+CREATE POLICY tenant_isolation_select ON courses
+  FOR SELECT
+  USING (tenant_id = get_current_tenant());
+
+-- Create policy for INSERT
+CREATE POLICY tenant_isolation_insert ON courses
+  FOR INSERT
+  WITH CHECK (tenant_id = get_current_tenant());
+
+-- Create policy for UPDATE
+CREATE POLICY tenant_isolation_update ON courses
+  FOR UPDATE
+  USING (tenant_id = get_current_tenant())
+  WITH CHECK (tenant_id = get_current_tenant());
+
+-- Create policy for DELETE
+CREATE POLICY tenant_isolation_delete ON courses
+  FOR DELETE
+  USING (tenant_id = get_current_tenant());
+```
+
+### 3. Application-Level Integration (Go + Fiber)
+
+In the Go application, I created middleware to set the tenant context:
+
+```go
+package middleware
+
+import (
+    "github.com/gofiber/fiber/v2"
+    "github.com/jmoiron/sqlx"
+    "strings"
+)
+
+type TenantMiddleware struct {
+    db *sqlx.DB
+}
+
+func NewTenantMiddleware(db *sqlx.DB) *TenantMiddleware {
+    return &TenantMiddleware{db: db}
+}
+
+func (tm *TenantMiddleware) Handle(c *fiber.Ctx) error {
+    // Extract subdomain from request
+    host := c.Hostname()
+    parts := strings.Split(host, ".")
+
+    if len(parts) < 2 {
+        return c.Status(400).JSON(fiber.Map{
+            "error": "Invalid subdomain",
+        })
+    }
+
+    subdomain := parts[0]
+
+    // Look up tenant by subdomain
+    var tenantID string
+    err := tm.db.Get(&tenantID,
+        "SELECT id FROM tenants WHERE subdomain = $1 AND is_active = true",
+        subdomain)
+
+    if err != nil {
+        return c.Status(404).JSON(fiber.Map{
+            "error": "Tenant not found",
+        })
+    }
+
+    // Set tenant context in database session
+    _, err = tm.db.Exec("SELECT set_current_tenant($1)", tenantID)
+    if err != nil {
+        return c.Status(500).JSON(fiber.Map{
+            "error": "Failed to set tenant context",
+        })
+    }
+
+    // Store in Fiber context for application use
+    c.Locals("tenant_id", tenantID)
+    c.Locals("subdomain", subdomain)
+
+    return c.Next()
+}
+```
+
+### 4. Repository Pattern with Automatic Tenant Scoping
+
+With RLS enabled, queries automatically filter by tenant:
+
+```go
+type CourseRepository struct {
+    db *sqlx.DB
+}
+
+func (r *CourseRepository) GetAll(ctx context.Context) ([]Course, error) {
+    var courses []Course
+
+    // No need to add WHERE tenant_id = ?
+    // RLS handles it automatically!
+    query := `SELECT id, title, description, created_at FROM courses`
+
+    err := r.db.SelectContext(ctx, &courses, query)
+    return courses, err
+}
+
+func (r *CourseRepository) Create(ctx context.Context, course *Course) error {
+    // Tenant ID is automatically validated by RLS INSERT policy
+    query := `
+        INSERT INTO courses (tenant_id, title, description)
+        VALUES ($1, $2, $3)
+        RETURNING id, created_at
+    `
+
+    return r.db.QueryRowContext(
+        ctx, query,
+        course.TenantID, course.Title, course.Description,
+    ).Scan(&course.ID, &course.CreatedAt)
+}
+```
+
+## Performance Considerations
+
+### 1. Indexing Strategy
+
+Create composite indexes with `tenant_id` as the first column:
+
+```sql
+CREATE INDEX idx_courses_tenant_id_created_at
+ON courses(tenant_id, created_at DESC);
+
+CREATE INDEX idx_enrollments_tenant_id_user_id
+ON enrollments(tenant_id, user_id);
+```
+
+### 2. Connection Pooling
+
+Since each request sets a session variable, use connection pooling wisely:
+
+```go
+db.SetMaxOpenConns(100)
+db.SetMaxIdleConns(25)
+db.SetConnMaxLifetime(time.Hour)
+db.SetConnMaxIdleTime(time.Minute * 10)
+```
+
+### 3. Caching
+
+Cache tenant metadata in Redis to avoid repeated lookups:
+
+```go
+func (tm *TenantMiddleware) getTenantID(subdomain string) (string, error) {
+    // Try cache first
+    cacheKey := fmt.Sprintf("tenant:subdomain:%s", subdomain)
+    tenantID, err := tm.redis.Get(cacheKey).Result()
+
+    if err == redis.Nil {
+        // Cache miss - query database
+        err = tm.db.Get(&tenantID,
+            "SELECT id FROM tenants WHERE subdomain = $1", subdomain)
+
+        if err == nil {
+            // Cache for 1 hour
+            tm.redis.Set(cacheKey, tenantID, time.Hour)
+        }
+    }
+
+    return tenantID, err
+}
+```
+
+## Results
+
+After implementing this architecture:
+
+- **Zero data leakage incidents** across 2,000+ active tenants
+- **< 5ms overhead** for tenant context setting per request
+- **95% cache hit rate** for tenant lookups
+- **Passed SOC 2 Type II audit** with zero RLS-related findings
+
+## Key Takeaways
+
+1. **RLS provides defense in depth** - Even if application logic fails, database enforces isolation
+2. **Performance is excellent** with proper indexing and caching
+3. **Development velocity improves** - No need to manually add tenant filters everywhere
+4. **Testing becomes easier** - Spin up test tenants in the same database
+
+## Gotchas to Avoid
+
+1. **Bypass RLS carefully** - Use `SECURITY DEFINER` functions sparingly
+2. **Test RLS policies thoroughly** - Write tests that attempt cross-tenant access
+3. **Monitor policy performance** - Use `EXPLAIN ANALYZE` to verify index usage
+4. **Handle connection pooling** - Session variables reset between different connection pool assignments
+
+## Conclusion
+
+PostgreSQL RLS has proven to be the perfect balance of security, performance, and developer experience for our multi-tenant SaaS platforms. It's now the default pattern I reach for when building enterprise applications that require strict data isolation.
+
+The complete isolation at the database level provides peace of mind that no application bug can cause data leakage between tenants - a critical requirement for passing enterprise security audits.

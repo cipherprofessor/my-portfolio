@@ -1,0 +1,332 @@
+// GlassCard Module Styles
+// Glassmorphic card component with multiple variants and customization options
+
+.glassCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity, box-shadow;
+
+  // Pseudo-element for border gradient effects
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+}
+
+// ==========================================
+// VARIANT STYLES
+// ==========================================
+
+// Default glass variant
+.variant-default {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  .dark & {
+    background: rgba(18, 18, 26, 0.5);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+// Gradient glass variant
+.variant-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 65, 0.05) 0%,
+    rgba(1, 230, 221, 0.05) 50%,
+    rgba(254, 143, 235, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  &::before {
+    background: linear-gradient(
+      135deg,
+      rgba(0, 255, 65, 0.3),
+      rgba(1, 230, 221, 0.3),
+      rgba(254, 143, 235, 0.3)
+    );
+  }
+}
+
+// Cyber variant with stronger colors
+.variant-cyber {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 65, 0.08) 0%,
+    rgba(1, 230, 221, 0.08) 100%
+  );
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 255, 65, 0.1);
+
+  &::before {
+    background: linear-gradient(
+      135deg,
+      rgba(0, 255, 65, 0.4),
+      rgba(1, 230, 221, 0.4)
+    );
+  }
+}
+
+// Terminal variant with monospace feel
+.variant-terminal {
+  background: rgba(12, 12, 12, 0.9);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 255, 65, 0.5),
+      transparent
+    );
+  }
+}
+
+// ==========================================
+// BLUR LEVELS
+// ==========================================
+
+.blur-sm {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.blur-md {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.blur-lg {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.blur-xl {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+// ==========================================
+// OPACITY LEVELS
+// ==========================================
+
+.opacity-low {
+  background-color: rgba(255, 255, 255, 0.03);
+
+  .dark & {
+    background-color: rgba(18, 18, 26, 0.3);
+  }
+}
+
+.opacity-medium {
+  background-color: rgba(255, 255, 255, 0.05);
+
+  .dark & {
+    background-color: rgba(18, 18, 26, 0.5);
+  }
+}
+
+.opacity-high {
+  background-color: rgba(255, 255, 255, 0.1);
+
+  .dark & {
+    background-color: rgba(18, 18, 26, 0.7);
+  }
+}
+
+// ==========================================
+// BORDER STYLES
+// ==========================================
+
+.border-subtle {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.border-default {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.border-bold {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.border-gradient {
+  border: none;
+
+  &::before {
+    opacity: 1;
+  }
+}
+
+.border-none {
+  border: none;
+}
+
+// ==========================================
+// BORDER RADIUS
+// ==========================================
+
+.rounded-sm {
+  border-radius: 0.5rem;
+}
+
+.rounded-md {
+  border-radius: 0.75rem;
+}
+
+.rounded-lg {
+  border-radius: 1rem;
+}
+
+.rounded-xl {
+  border-radius: 1.5rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+// ==========================================
+// INTERACTIVE STATES
+// ==========================================
+
+.interactive {
+  cursor: pointer;
+  user-select: none;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// ==========================================
+// HOVER EFFECTS
+// ==========================================
+
+.hover-glow {
+  &:hover {
+    border-color: rgba(0, 255, 65, 0.4);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2),
+                0 4px 20px rgba(0, 0, 0, 0.2);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.hover-lift {
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.hover-scale {
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+// ==========================================
+// PADDING VARIANTS
+// ==========================================
+
+.noPadding {
+  padding: 0;
+}
+
+// ==========================================
+// COMPOUND COMPONENT STYLES
+// ==========================================
+
+.cardHeader {
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  .dark & {
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.cardBody {
+  flex: 1;
+  overflow: hidden;
+}
+
+.cardFooter {
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  .dark & {
+    border-top-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+// ==========================================
+// RESPONSIVE ADJUSTMENTS
+// ==========================================
+
+@media (max-width: 768px) {
+  .glassCard {
+    padding: 1rem;
+  }
+
+  .cardHeader,
+  .cardFooter {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+// ==========================================
+// ACCESSIBILITY
+// ==========================================
+
+.interactive {
+  &:focus-visible {
+    outline: 2px solid var(--ctf-primary, #00ff41);
+    outline-offset: 2px;
+  }
+}
+
+// ==========================================
+// SAFARI FALLBACKS
+// ==========================================
+
+@supports not (backdrop-filter: blur(8px)) {
+  .glassCard {
+    background-color: rgba(18, 18, 26, 0.9);
+  }
+}

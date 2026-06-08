@@ -1,0 +1,266 @@
+{
+  "lastUpdated": "2026-01-04T12:00:00Z",
+  "availability": {
+    "status": "available",
+    "message": "Open to freelance projects and full-time opportunities",
+    "hoursPerWeek": 40
+  },
+  "currentFocus": [
+    {
+      "id": 1,
+      "title": "Building CyberFort CTF Platform",
+      "category": "project",
+      "description": "Enterprise-grade CTF platform with sub-10s challenge spawning using Docker and nsjail sandboxing",
+      "progress": 75,
+      "priority": "high",
+      "startDate": "2025-11-01",
+      "targetDate": "2026-02-01"
+    },
+    {
+      "id": 2,
+      "title": "Exploring Rust for Systems Programming",
+      "category": "learning",
+      "description": "Deep-diving into Rust for high-performance backend services and CLI tools",
+      "progress": 35,
+      "priority": "medium",
+      "startDate": "2025-12-15",
+      "targetDate": "2026-03-01"
+    }
+  ],
+  "learning": [
+    {
+      "id": 1,
+      "title": "Advanced Kubernetes Patterns",
+      "type": "course",
+      "platform": "Linux Foundation",
+      "progress": 60,
+      "url": "https://training.linuxfoundation.org/",
+      "status": "in-progress",
+      "startDate": "2025-12-01",
+      "estimatedCompletion": "2026-02-15"
+    },
+    {
+      "id": 2,
+      "title": "Rust Programming Language",
+      "type": "technology",
+      "platform": "The Rust Book",
+      "progress": 35,
+      "url": "https://doc.rust-lang.org/book/",
+      "status": "in-progress",
+      "startDate": "2025-12-15",
+      "estimatedCompletion": "2026-03-01"
+    },
+    {
+      "id": 3,
+      "title": "Advanced PostgreSQL Performance",
+      "type": "course",
+      "platform": "Cybertec",
+      "progress": 80,
+      "url": "https://www.cybertec-postgresql.com/",
+      "status": "in-progress",
+      "startDate": "2025-11-20",
+      "estimatedCompletion": "2026-01-15"
+    }
+  ],
+  "reading": [
+    {
+      "id": 1,
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "type": "book",
+      "progress": 45,
+      "totalPages": 616,
+      "currentPage": 277,
+      "status": "reading",
+      "startDate": "2025-12-10",
+      "notes": "Deep dive into distributed systems, replication, and partitioning strategies. Essential reading for backend architects."
+    },
+    {
+      "id": 2,
+      "title": "The Art of PostgreSQL",
+      "author": "Dimitri Fontaine",
+      "type": "book",
+      "progress": 80,
+      "totalPages": 480,
+      "currentPage": 384,
+      "status": "reading",
+      "startDate": "2025-11-15",
+      "notes": "Advanced SQL techniques and performance optimization. Already applied ltree patterns to production!"
+    },
+    {
+      "id": 3,
+      "title": "Rust for Rustaceans",
+      "author": "Jon Gjengset",
+      "type": "book",
+      "progress": 20,
+      "totalPages": 282,
+      "currentPage": 56,
+      "status": "reading",
+      "startDate": "2025-12-20",
+      "notes": "Intermediate Rust concepts - ownership, lifetimes, and trait bounds explained clearly."
+    }
+  ],
+  "building": [
+    {
+      "id": 1,
+      "projectId": 5,
+      "projectName": "CyberFort CTF",
+      "status": "active",
+      "currentPhase": "Phase 3: Infrastructure & Security",
+      "recentMilestone": "Implemented nsjail sandboxing for challenge isolation",
+      "nextMilestone": "Deploy staging environment with Kubernetes",
+      "updates": [
+        "Added real-time scoreboard with WebSockets",
+        "Implemented Docker-based challenge spawning",
+        "Set up monitoring with Prometheus and Grafana"
+      ]
+    }
+  ],
+  "techStack": {
+    "recent": [
+      {
+        "name": "nsjail",
+        "category": "security",
+        "addedDate": "2025-12-20",
+        "reason": "Challenge isolation in CTF platform - prevents container escape attacks",
+        "proficiency": "intermediate"
+      },
+      {
+        "name": "gVisor",
+        "category": "security",
+        "addedDate": "2025-12-15",
+        "reason": "Additional container security layer with syscall filtering",
+        "proficiency": "beginner"
+      },
+      {
+        "name": "Prometheus",
+        "category": "monitoring",
+        "addedDate": "2025-12-10",
+        "reason": "Metrics collection and alerting for production services",
+        "proficiency": "intermediate"
+      }
+    ],
+    "current": [
+      "Go",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "Docker",
+      "Kubernetes",
+      "Redis",
+      "Fiber",
+      "Next.js 15",
+      "Tailwind CSS"
+    ]
+  },
+  "goals": [
+    {
+      "id": 1,
+      "title": "Launch CyberFort CTF MVP",
+      "category": "project",
+      "targetDate": "2026-02-01",
+      "progress": 75,
+      "milestones": [
+        {
+          "title": "Complete infrastructure setup",
+          "completed": true,
+          "date": "2025-12-05"
+        },
+        {
+          "title": "Implement challenge system",
+          "completed": true,
+          "date": "2025-12-15"
+        },
+        {
+          "title": "Add user management and auth",
+          "completed": true,
+          "date": "2025-12-28"
+        },
+        {
+          "title": "Deploy to staging environment",
+          "completed": false,
+          "date": null
+        },
+        {
+          "title": "Public beta launch",
+          "completed": false,
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Master Kubernetes & Cloud-Native Patterns",
+      "category": "skill",
+      "targetDate": "2026-03-01",
+      "progress": 60,
+      "milestones": [
+        {
+          "title": "Complete Linux Foundation K8s course",
+          "completed": false,
+          "date": null
+        },
+        {
+          "title": "Deploy 3 production apps on K8s",
+          "completed": true,
+          "date": "2025-12-20"
+        },
+        {
+          "title": "Implement GitOps with ArgoCD",
+          "completed": false,
+          "date": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Contribute to 5 Open Source Projects",
+      "category": "community",
+      "targetDate": "2026-06-01",
+      "progress": 40,
+      "milestones": [
+        {
+          "title": "Fiber framework contributions",
+          "completed": true,
+          "date": "2025-11-30"
+        },
+        {
+          "title": "React-Three-Fiber bug fixes",
+          "completed": true,
+          "date": "2025-12-10"
+        },
+        {
+          "title": "Contribute to 3 more projects",
+          "completed": false,
+          "date": null
+        }
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "title": "Completed NeoEduSuite Platform",
+      "date": "2025-12-28",
+      "description": "Launched enterprise school management system with 95% cache hit rate, serving 1000+ students",
+      "category": "project",
+      "impact": "Reduced server costs by 60% through Redis caching"
+    },
+    {
+      "id": 2,
+      "title": "Open Source Contribution Milestone",
+      "date": "2025-12-10",
+      "description": "2nd merged PR to React-Three-Fiber fixing TypeScript types",
+      "category": "opensource",
+      "impact": "50+ developers affected by the fix"
+    },
+    {
+      "id": 3,
+      "title": "PostgreSQL Performance Optimization",
+      "date": "2025-11-25",
+      "description": "Reduced Academy LMS query time from 2s to 80ms using ltree and proper indexing",
+      "category": "technical",
+      "impact": "10x improvement in user experience"
+    }
+  ]
+}

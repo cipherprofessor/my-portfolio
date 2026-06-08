@@ -2,9 +2,7 @@
 
 import { ReactNode, ButtonHTMLAttributes } from 'react'
 import { motion } from 'framer-motion'
-
-import styles from './Button.module.scss'
-import { hoverScale } from '@/lib/animation'
+import { cn } from '@/lib/utils'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
@@ -24,46 +22,59 @@ export default function Button({
   disabled,
   ...props
 }: ButtonProps) {
-  const buttonClasses = [
-    styles.button,
-    styles[variant],
-    styles[size],
-    isLoading && styles.loading,
-    disabled && styles.disabled,
-    className
-  ].filter(Boolean).join(' ')
+  // Base button styles
+  const baseStyles = 'relative inline-flex items-center justify-center border-none rounded-md font-body font-medium no-underline cursor-pointer transition-all duration-300 overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-ctf-primary focus-visible:outline-offset-2'
+
+  // Variant styles
+  const variantStyles = {
+    primary: 'bg-gradient-matrix text-white dark:text-dark shadow-glow-green hover:shadow-glow-green-intense hover:-translate-y-0.5 active:translate-y-0',
+    secondary: 'bg-gradient-cyber text-white dark:text-dark shadow-glow-cyan hover:shadow-glow-cyan hover:-translate-y-0.5 active:translate-y-0',
+    outline: 'bg-transparent text-ctf-primary border-2 border-ctf-primary hover:bg-ctf-primary hover:text-white dark:hover:text-dark hover:shadow-glow-green',
+    ghost: 'bg-transparent text-text-secondary hover:bg-bg-elevated hover:text-ctf-primary',
+  }
+
+  // Size styles
+  const sizeStyles = {
+    small: 'px-4 py-2 text-sm min-h-[36px]',
+    medium: 'px-6 py-3 text-base min-h-[44px]',
+    large: 'px-8 py-4 text-lg min-h-[52px]',
+  }
+
+  // Disabled/Loading styles
+  const stateStyles = cn(
+    isLoading && 'cursor-not-allowed',
+    disabled && 'cursor-not-allowed opacity-50 hover:translate-y-0 hover:shadow-none'
+  )
 
   return (
     <motion.button
-      className={buttonClasses}
-      variants={hoverScale}
-      initial="initial"
-      whileHover={!disabled && !isLoading ? "hover" : "initial"}
-      whileTap={!disabled && !isLoading ? "tap" : "initial"}
+      className={cn(
+        baseStyles,
+        variantStyles[variant],
+        sizeStyles[size],
+        stateStyles,
+        className
+      )}
+      whileHover={!disabled && !isLoading ? { scale: 1.02 } : {}}
+      whileTap={!disabled && !isLoading ? { scale: 0.98 } : {}}
       disabled={disabled || isLoading}
       {...props}
     >
-      <span className={styles.content}>
+      <span className="relative z-10 flex items-center justify-center gap-2">
         {isLoading && (
           <motion.div
-            className={styles.spinner}
+            className="h-4 w-4 rounded-full border-2 border-transparent border-t-current"
             animate={{ rotate: 360 }}
             transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
           />
         )}
-        
-        <span className={styles.text}>
+
+        <span className={cn('whitespace-nowrap', isLoading && 'opacity-70')}>
           {children}
         </span>
-        
-        {icon && (
-          <span className={styles.icon}>
-            {icon}
-          </span>
-        )}
+
+        {icon && <span className="flex items-center justify-center">{icon}</span>}
       </span>
-      
-      <div className={styles.glow} />
     </motion.button>
   )
 }

@@ -1,0 +1,311 @@
+{
+  "categories": [
+    {
+      "name": "Hardware",
+      "icon": "Monitor",
+      "description": "My physical setup and equipment",
+      "items": [
+        {
+          "name": "MacBook Pro 16\" M3 Max",
+          "description": "Primary development machine with 64GB RAM and 2TB SSD",
+          "url": "https://www.apple.com/macbook-pro/",
+          "reason": "Powerful enough for running Docker, Kubernetes clusters, and 3D development simultaneously. The M3 Max handles everything I throw at it.",
+          "featured": true
+        },
+        {
+          "name": "LG 34\" UltraWide Monitor",
+          "description": "34-inch curved ultrawide display (3440x1440)",
+          "url": "https://www.lg.com/us/monitors",
+          "reason": "Perfect for multi-tasking - code on one side, documentation/terminal on the other. The extra screen real estate is a game-changer."
+        },
+        {
+          "name": "Keychron K2 Mechanical Keyboard",
+          "description": "Hot-swappable mechanical keyboard with Gateron Brown switches",
+          "url": "https://www.keychron.com/products/keychron-k2-wireless-mechanical-keyboard",
+          "reason": "Wireless, compact, and the tactile feedback makes long coding sessions comfortable. Plus it looks sleek."
+        },
+        {
+          "name": "Logitech MX Master 3S",
+          "description": "Wireless productivity mouse with customizable buttons",
+          "url": "https://www.logitech.com/en-us/products/mice/mx-master-3s.html",
+          "reason": "Ergonomic design prevents wrist strain. The horizontal scroll wheel is perfect for navigating wide code files."
+        },
+        {
+          "name": "Sony WH-1000XM5",
+          "description": "Noise-cancelling wireless headphones",
+          "url": "https://electronics.sony.com/audio/headphones/headband/p/wh1000xm5-b",
+          "reason": "Industry-leading noise cancellation helps me focus in any environment. 30-hour battery life means I rarely charge them."
+        }
+      ]
+    },
+    {
+      "name": "Software & Development Tools",
+      "icon": "Code",
+      "description": "IDEs, editors, and development utilities",
+      "items": [
+        {
+          "name": "Visual Studio Code",
+          "description": "Primary code editor with extensive extension ecosystem",
+          "url": "https://code.visualstudio.com/",
+          "reason": "Lightning-fast, highly customizable, and has extensions for everything. My daily driver for all languages."
+        },
+        {
+          "name": "GoLand",
+          "description": "JetBrains IDE specifically for Go development",
+          "url": "https://www.jetbrains.com/go/",
+          "reason": "Superior Go refactoring, debugging, and code intelligence. Worth every penny for backend development."
+        },
+        {
+          "name": "Postman",
+          "description": "API development and testing platform",
+          "url": "https://www.postman.com/",
+          "reason": "Essential for testing REST APIs and GraphQL endpoints. Collections make it easy to share API workflows with team."
+        },
+        {
+          "name": "Docker Desktop",
+          "description": "Containerization platform for local development",
+          "url": "https://www.docker.com/products/docker-desktop/",
+          "reason": "Consistent development environments across machines. Essential for microservices architecture."
+        },
+        {
+          "name": "TablePlus",
+          "description": "Modern database management tool",
+          "url": "https://tableplus.com/",
+          "reason": "Clean UI for PostgreSQL, MySQL, Redis management. Native macOS app with great performance."
+        },
+        {
+          "name": "Git",
+          "description": "Version control system",
+          "url": "https://git-scm.com/",
+          "reason": "The backbone of all my projects. Can't imagine development without it."
+        },
+        {
+          "name": "GitHub Desktop",
+          "description": "GUI for Git operations",
+          "url": "https://desktop.github.com/",
+          "reason": "When I need a visual diff or want to stage specific lines. Complements terminal git workflow."
+        }
+      ]
+    },
+    {
+      "name": "Development Stack",
+      "icon": "Layers",
+      "description": "Languages, frameworks, and libraries I work with daily",
+      "items": [
+        {
+          "name": "Go (Golang)",
+          "description": "Primary backend language",
+          "url": "https://go.dev/",
+          "reason": "Fast compilation, excellent concurrency, and great for microservices. My go-to for backend APIs."
+        },
+        {
+          "name": "TypeScript",
+          "description": "JavaScript with type safety",
+          "url": "https://www.typescriptlang.org/",
+          "reason": "Type safety prevents countless bugs. Essential for large-scale frontend applications."
+        },
+        {
+          "name": "React 19",
+          "description": "Frontend library for building UIs",
+          "url": "https://react.dev/",
+          "reason": "Component-based architecture, huge ecosystem, and the new features in React 19 are game-changing."
+        },
+        {
+          "name": "Next.js 15",
+          "description": "React framework with App Router",
+          "url": "https://nextjs.org/",
+          "reason": "Best-in-class developer experience, built-in SSR, and amazing performance. This portfolio is built with it!"
+        },
+        {
+          "name": "PostgreSQL",
+          "description": "Advanced open-source relational database",
+          "url": "https://www.postgresql.org/",
+          "reason": "Reliable, feature-rich, and scales beautifully. RLS and ltree extensions are incredibly powerful."
+        },
+        {
+          "name": "Redis",
+          "description": "In-memory data structure store",
+          "url": "https://redis.io/",
+          "reason": "Perfect for caching, session management, and pub/sub. Dramatically improves application performance."
+        },
+        {
+          "name": "Tailwind CSS",
+          "description": "Utility-first CSS framework",
+          "url": "https://tailwindcss.com/",
+          "reason": "Rapid UI development without leaving HTML. Design systems are easy to maintain."
+        },
+        {
+          "name": "Solidity",
+          "description": "Smart contract programming language",
+          "url": "https://soliditylang.org/",
+          "reason": "Building blockchain applications requires Solidity expertise. Exciting space with real-world impact."
+        }
+      ]
+    },
+    {
+      "name": "Productivity Tools",
+      "icon": "Zap",
+      "description": "Apps that keep me organized and efficient",
+      "items": [
+        {
+          "name": "Notion",
+          "description": "All-in-one workspace for notes and project management",
+          "url": "https://www.notion.so/",
+          "reason": "My second brain. I use it for project planning, documentation, and personal knowledge management."
+        },
+        {
+          "name": "Raycast",
+          "description": "Productivity launcher for macOS",
+          "url": "https://www.raycast.com/",
+          "reason": "Replaced Spotlight and Alfred. Extensions for everything, clipboard history is a lifesaver."
+        },
+        {
+          "name": "Rectangle",
+          "description": "Window management for macOS",
+          "url": "https://rectangleapp.com/",
+          "reason": "Keyboard shortcuts for window snapping. Essential for multi-monitor setups."
+        },
+        {
+          "name": "1Password",
+          "description": "Password manager and secure vault",
+          "url": "https://1password.com/",
+          "reason": "Security is non-negotiable. Syncs across all devices and has excellent browser integration."
+        },
+        {
+          "name": "Slack",
+          "description": "Team communication platform",
+          "url": "https://slack.com/",
+          "reason": "Client communication and team collaboration. Integration with GitHub and other tools is seamless."
+        },
+        {
+          "name": "Linear",
+          "description": "Issue tracking and project management",
+          "url": "https://linear.app/",
+          "reason": "Best issue tracker I've used. Fast, keyboard-first, and integrates with Git workflows."
+        }
+      ]
+    },
+    {
+      "name": "Design Tools",
+      "icon": "Palette",
+      "description": "Tools for UI/UX and visual design",
+      "items": [
+        {
+          "name": "Figma",
+          "description": "Collaborative interface design tool",
+          "url": "https://www.figma.com/",
+          "reason": "Industry standard for UI design. Dev Mode makes handoff to code seamless."
+        },
+        {
+          "name": "Excalidraw",
+          "description": "Virtual whiteboard for sketching diagrams",
+          "url": "https://excalidraw.com/",
+          "reason": "Perfect for quick architecture diagrams and brainstorming. Hand-drawn style is unique."
+        },
+        {
+          "name": "ColorSlurp",
+          "description": "macOS color picker and palette manager",
+          "url": "https://colorslurp.com/",
+          "reason": "Quickly grab colors from anywhere on screen. Essential for maintaining consistent design systems."
+        }
+      ]
+    },
+    {
+      "name": "Browser & Extensions",
+      "icon": "Globe",
+      "description": "My browser setup and essential extensions",
+      "items": [
+        {
+          "name": "Arc Browser",
+          "description": "Chromium-based browser with innovative UI",
+          "url": "https://arc.net/",
+          "reason": "Spaces and profiles keep work organized. The command bar is incredibly efficient."
+        },
+        {
+          "name": "React Developer Tools",
+          "description": "Browser extension for debugging React",
+          "url": "https://react.dev/learn/react-developer-tools",
+          "reason": "Essential for inspecting React component trees and debugging state management."
+        },
+        {
+          "name": "Redux DevTools",
+          "description": "Extension for debugging Redux state",
+          "url": "https://github.com/reduxjs/redux-devtools",
+          "reason": "Time-travel debugging makes state management issues trivial to fix."
+        },
+        {
+          "name": "Wappalyzer",
+          "description": "Technology profiler for websites",
+          "url": "https://www.wappalyzer.com/",
+          "reason": "Instantly see what tech stack a website uses. Great for competitive research."
+        },
+        {
+          "name": "JSON Viewer",
+          "description": "Pretty-print JSON in browser",
+          "url": "https://github.com/tulios/json-viewer",
+          "reason": "Makes API responses readable. Syntax highlighting and collapsible trees."
+        }
+      ]
+    },
+    {
+      "name": "Terminal & Shell",
+      "icon": "Terminal",
+      "description": "Command-line tools and shell configuration",
+      "items": [
+        {
+          "name": "iTerm2",
+          "description": "macOS terminal replacement",
+          "url": "https://iterm2.com/",
+          "reason": "Split panes, search, and extensive customization. Far superior to default Terminal.app."
+        },
+        {
+          "name": "Oh My Zsh",
+          "description": "Framework for managing Zsh configuration",
+          "url": "https://ohmyz.sh/",
+          "reason": "Themes, plugins, and aliases make the terminal beautiful and productive."
+        },
+        {
+          "name": "Starship",
+          "description": "Cross-shell prompt customization",
+          "url": "https://starship.rs/",
+          "reason": "Minimal, fast, and shows git status, language versions at a glance."
+        },
+        {
+          "name": "tmux",
+          "description": "Terminal multiplexer",
+          "url": "https://github.com/tmux/tmux",
+          "reason": "Persistent sessions and window management. Essential for remote servers."
+        },
+        {
+          "name": "httpie",
+          "description": "User-friendly HTTP client for CLI",
+          "url": "https://httpie.io/",
+          "reason": "Cleaner syntax than curl. Great for quick API testing from terminal."
+        },
+        {
+          "name": "fzf",
+          "description": "Fuzzy finder for command-line",
+          "url": "https://github.com/junegunn/fzf",
+          "reason": "Lightning-fast file searching. Ctrl+R for command history is addictive."
+        },
+        {
+          "name": "bat",
+          "description": "cat clone with syntax highlighting",
+          "url": "https://github.com/sharkdp/bat",
+          "reason": "Beautiful syntax highlighting for reading files in terminal."
+        },
+        {
+          "name": "exa",
+          "description": "Modern replacement for ls",
+          "url": "https://github.com/ogham/exa",
+          "reason": "Color-coded file listings with git integration. I've aliased ls to exa."
+        }
+      ]
+    }
+  ],
+  "deskSetup": {
+    "enabled": false,
+    "images": [],
+    "description": "My minimal cybersecurity-themed workspace with neon accents"
+  }
+}

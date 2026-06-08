@@ -1,0 +1,321 @@
+{
+  "skills": [
+    {
+      "id": "react",
+      "name": "React",
+      "category": "frontend",
+      "proficiency": 5,
+      "yearsOfExperience": 4,
+      "relatedProjects": [1, 2, 3, 4, 5, 6, 8, 9],
+      "certifications": [],
+      "icon": "react",
+      "description": "Advanced React development with hooks, context, and performance optimization. Expert in React 19 features.",
+      "keyAchievements": [
+        "Built 9+ production React applications",
+        "Implemented complex state management with Zustand and Context",
+        "Created reusable component libraries with 60+ components"
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "frontend",
+      "proficiency": 5,
+      "yearsOfExperience": 4,
+      "relatedProjects": [1, 2, 3, 4, 5, 6, 8, 9],
+      "certifications": [],
+      "icon": "typescript",
+      "description": "Type-safe application development with advanced TypeScript patterns",
+      "keyAchievements": [
+        "Implemented complex type systems",
+        "Zero runtime type errors in production",
+        "Created type-safe API clients"
+      ]
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "category": "frontend",
+      "proficiency": 5,
+      "yearsOfExperience": 3,
+      "relatedProjects": [2, 3, 6, 8],
+      "certifications": [],
+      "icon": "nextjs",
+      "description": "Expert in Next.js 15 with App Router, SSR, and ISR",
+      "keyAchievements": [
+        "Built this portfolio with Next.js 15!",
+        "Achieved Lighthouse scores of 95+",
+        "Implemented advanced caching strategies"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "backend",
+      "proficiency": 5,
+      "yearsOfExperience": 3,
+      "relatedProjects": [1, 3, 4, 5, 6],
+      "certifications": [],
+      "icon": "go",
+      "description": "Expert Go developer specializing in high-performance backend systems and microservices",
+      "keyAchievements": [
+        "Built 6+ production Go services",
+        "Clean Architecture implementation",
+        "Fiber framework expertise with 10k+ RPS"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "backend",
+      "proficiency": 4,
+      "yearsOfExperience": 4,
+      "relatedProjects": [2, 8, 9],
+      "certifications": [],
+      "icon": "nodejs",
+      "description": "Backend development with Node.js and Express",
+      "keyAchievements": [
+        "Built RESTful APIs serving 100k+ requests/day",
+        "Implemented real-time features with WebSockets",
+        "Optimized server performance by 60%"
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "database",
+      "proficiency": 5,
+      "yearsOfExperience": 4,
+      "relatedProjects": [3, 4, 5, 6, 9],
+      "certifications": [],
+      "icon": "database",
+      "description": "Advanced PostgreSQL with RLS, ltree, full-text search, and performance optimization",
+      "keyAchievements": [
+        "Optimized queries from 2s to 80ms",
+        "Implemented Row-Level Security for multi-tenancy",
+        "Designed schemas for 1M+ records"
+      ]
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "category": "database",
+      "proficiency": 4,
+      "yearsOfExperience": 3,
+      "relatedProjects": [3, 5, 6, 9],
+      "certifications": [],
+      "icon": "database",
+      "description": "Caching, session management, and pub/sub with Redis",
+      "keyAchievements": [
+        "Achieved 95% cache hit rate",
+        "Reduced DB load by 80%",
+        "Implemented distributed locking"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "devops",
+      "proficiency": 5,
+      "yearsOfExperience": 3,
+      "relatedProjects": [3, 4, 5, 6, 9],
+      "certifications": [],
+      "icon": "container",
+      "description": "Containerization expert with multi-stage builds and optimization",
+      "keyAchievements": [
+        "Reduced image sizes by 70%",
+        "Managed 100+ concurrent containers",
+        "Implemented nsjail sandboxing for CTF"
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "devops",
+      "proficiency": 4,
+      "yearsOfExperience": 2,
+      "relatedProjects": [3, 5],
+      "certifications": ["Linux Foundation K8s Course (in progress)"],
+      "icon": "kubernetes",
+      "description": "K8s deployment, scaling, and orchestration",
+      "keyAchievements": [
+        "Deployed 3 production apps on K8s",
+        "Implemented auto-scaling",
+        "Set up monitoring with Prometheus"
+      ]
+    },
+    {
+      "id": "solidity",
+      "name": "Solidity",
+      "category": "blockchain",
+      "proficiency": 4,
+      "yearsOfExperience": 2,
+      "relatedProjects": [7],
+      "certifications": ["Ethereum Smart Contract Development"],
+      "icon": "ethereum",
+      "description": "Smart contract development with security best practices and gas optimization",
+      "keyAchievements": [
+        "Audited and deployed 5+ smart contracts",
+        "Optimized gas costs by 40%",
+        "Zero security vulnerabilities in production"
+      ]
+    },
+    {
+      "id": "web3js",
+      "name": "Web3.js",
+      "category": "blockchain",
+      "proficiency": 4,
+      "yearsOfExperience": 2,
+      "relatedProjects": [7],
+      "certifications": [],
+      "icon": "web3",
+      "description": "Blockchain integration and dApp development",
+      "keyAchievements": [
+        "Built DeFi platform frontend",
+        "Integrated MetaMask and WalletConnect",
+        "Implemented gasless transactions"
+      ]
+    },
+    {
+      "id": "tailwind",
+      "name": "Tailwind CSS",
+      "category": "frontend",
+      "proficiency": 5,
+      "yearsOfExperience": 3,
+      "relatedProjects": [2, 3, 6, 8, 9],
+      "certifications": [],
+      "icon": "tailwind",
+      "description": "Utility-first CSS with design system implementation",
+      "keyAchievements": [
+        "Built this portfolio with Tailwind!",
+        "Created custom design systems",
+        "Optimized for production with PurgeCSS"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "tools",
+      "proficiency": 5,
+      "yearsOfExperience": 5,
+      "relatedProjects": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "certifications": [],
+      "icon": "git",
+      "description": "Version control expert with advanced Git workflows",
+      "keyAchievements": [
+        "Managed repositories with 100+ contributors",
+        "Implemented GitOps workflows",
+        "Resolved complex merge conflicts"
+      ]
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "category": "tools",
+      "proficiency": 4,
+      "yearsOfExperience": 3,
+      "relatedProjects": [2, 3, 6, 8],
+      "certifications": [],
+      "icon": "figma",
+      "description": "UI/UX design and prototyping",
+      "keyAchievements": [
+        "Designed 10+ application UIs",
+        "Created design systems with components",
+        "Collaborated with design teams"
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "devops",
+      "proficiency": 5,
+      "yearsOfExperience": 5,
+      "relatedProjects": [1, 3, 4, 5, 6],
+      "certifications": [],
+      "icon": "terminal",
+      "description": "Linux system administration and shell scripting",
+      "keyAchievements": [
+        "Managed production Linux servers",
+        "Automated deployments with bash scripts",
+        "Configured nginx, systemd, and cron jobs"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "color": "#06b6d4",
+      "icon": "layout",
+      "description": "User interface and experience development"
+    },
+    {
+      "id": "backend",
+      "label": "Backend",
+      "color": "#10b981",
+      "icon": "server",
+      "description": "Server-side development and APIs"
+    },
+    {
+      "id": "blockchain",
+      "label": "Blockchain",
+      "color": "#a855f7",
+      "icon": "bitcoin",
+      "description": "Web3 and smart contract development"
+    },
+    {
+      "id": "devops",
+      "label": "DevOps",
+      "color": "#f97316",
+      "icon": "settings",
+      "description": "Infrastructure and deployment"
+    },
+    {
+      "id": "database",
+      "label": "Database",
+      "color": "#3b82f6",
+      "icon": "database",
+      "description": "Data management and optimization"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "color": "#8b5cf6",
+      "icon": "wrench",
+      "description": "Development tools and utilities"
+    }
+  ],
+  "proficiencyLevels": [
+    {
+      "value": 1,
+      "label": "Beginner",
+      "description": "Learning fundamentals"
+    },
+    {
+      "value": 2,
+      "label": "Intermediate",
+      "description": "Building projects"
+    },
+    {
+      "value": 3,
+      "label": "Advanced",
+      "description": "Production experience"
+    },
+    {
+      "value": 4,
+      "label": "Expert",
+      "description": "Deep expertise"
+    },
+    {
+      "value": 5,
+      "label": "Master",
+      "description": "Industry leader"
+    }
+  ],
+  "summary": {
+    "totalSkills": 15,
+    "averageProficiency": 4.5,
+    "totalYearsExperience": 5,
+    "categoriesCount": 6
+  }
+}

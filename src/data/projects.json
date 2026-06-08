@@ -1,0 +1,404 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "name": "CyberFort Nexus SDK",
+      "description": "Official SDK for integrating with CyberFort UMS (User Management System). Provides centralized authentication and authorization services across the CyberFort ecosystem with Single Sign-On (SSO), JWT validation, and RBAC support.",
+      "longDescription": "Nexus connects your services to CyberFort's centralized authentication and authorization system. One SDK, seamless integration across Academy, CTF, LMS, and marketing platforms.",
+      "technologies": [
+        "Go (Backend)",
+        "TypeScript/React (Frontend)",
+        "Fiber Framework",
+        "JWT Authentication (RS256)",
+        "RabbitMQ Event System",
+        "Zustand State Management"
+      ],
+      "keyFeatures": [
+        "Single Sign-On (SSO) - Authenticate once, access all CyberFort services",
+        "JWT Validation - Secure token validation with RS256 public key",
+        "Service-Scoped RBAC - Role and permission checks per service",
+        "Event-Driven Sync - RabbitMQ consumer for real-time user updates",
+        "Multi-Framework Support - Go (Fiber, Gin, Echo) and React/TypeScript",
+        "Multi-tenant context support"
+      ],
+      "category": "Full Stack / SDK",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/cyberfort-nexus",
+      "status": "completed",
+      "metrics": {
+        "packages": 2,
+        "language": "Go + TypeScript",
+        "frameworks": "Fiber, React"
+      }
+    },
+    {
+      "id": 2,
+      "name": "CyberFort Nexus UI",
+      "description": "Comprehensive React component library featuring the Anarisk dark theme with 60+ components. Built with TypeScript, Tailwind CSS, Three.js, and Storybook for enterprise applications.",
+      "longDescription": "A production-ready component library with atoms, molecules, organisms, templates, and charts. Includes 3D animations with Three.js and comprehensive Storybook documentation.",
+      "technologies": [
+        "React 18/19",
+        "TypeScript 5.3+",
+        "Tailwind CSS 3.4",
+        "Three.js (3D animations)",
+        "Storybook 8.1",
+        "Vite",
+        "Recharts (Charts)",
+        "Framer Motion (Animations)"
+      ],
+      "keyFeatures": [
+        "60+ pre-built components organized in 4 layers: Atoms, Molecules, Organisms, Templates",
+        "Anarisk Dark Theme with glassmorphism and glow effects",
+        "3D loading animations and visual effects",
+        "Comprehensive Storybook documentation",
+        "Multiple chart types (Area, Bar, Pie, Donut, Line)",
+        "Fully responsive and accessible components",
+        "TypeScript support with full type definitions"
+      ],
+      "category": "UI Library / Design System",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/cyberfort-nexus-ui",
+      "status": "completed",
+      "metrics": {
+        "components": 60,
+        "version": "1.3.1",
+        "published": "npm.pkg.github.com"
+      }
+    },
+    {
+      "id": 3,
+      "name": "CyberFort Academy LMS",
+      "description": "Enterprise-grade Learning Management System with integrated virtual labs, live proctoring, and multi-tenant architecture. Uniquely combines LMS capabilities with hands-on lab environments.",
+      "longDescription": "The first unified platform combining enterprise LMS, live virtual labs, multi-tenant architecture, and B2B2C partner model. Features real-time collaboration, mobile-first design, and AI-powered personalization.",
+      "technologies": [
+        "Go 1.23+",
+        "Fiber v2 (Backend)",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL 15+",
+        "Redis",
+        "Docker",
+        "Kubernetes",
+        "RabbitMQ"
+      ],
+      "keyFeatures": [
+        "Integrated Virtual Labs - Docker-based cybersecurity, web dev, cloud environments",
+        "Multi-Tenant Architecture - Subdomain-based isolation with RLS",
+        "Live Collaboration - Students and instructors in shared lab environments",
+        "Assessment Engine - 9 question types with automated grading",
+        "AI-Powered Learning - Adaptive paths based on performance",
+        "B2B2C Partner Model - White-label capabilities for resellers",
+        "Real-time Proctoring - 5-phase anti-cheating system",
+        "Mobile-First Design - Responsive web and app support"
+      ],
+      "category": "Full Stack / Enterprise LMS",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/cyberfort-academy-LMS",
+      "status": "completed",
+      "metrics": {
+        "tables": 60,
+        "apiEndpoints": 50,
+        "components": 150,
+        "linesOfCode": 78000
+      },
+      "caseStudy": {
+        "problemStatement": {
+          "challenge": "Traditional LMS platforms couldn't provide hands-on cybersecurity training with live virtual labs",
+          "background": "Educational institutions needed a unified platform combining course delivery with practical lab environments for cybersecurity and cloud training",
+          "painPoints": [
+            "Existing LMS platforms lacked integrated virtual lab capabilities",
+            "Multi-tenant architecture required for B2B2C model with complete data isolation",
+            "Live proctoring needed for certification exams with anti-cheating measures",
+            "No unified platform existed for theory + hands-on practice"
+          ]
+        },
+        "solution": {
+          "overview": "Built an enterprise-grade LMS uniquely combining traditional learning management with Docker-based virtual labs, multi-tenant architecture, and real-time collaboration",
+          "keyDecisions": [
+            "Chose Go over Node.js for superior concurrency handling in lab management",
+            "Implemented subdomain-based multi-tenancy for complete data isolation",
+            "Used Row-Level Security in PostgreSQL for additional tenant isolation",
+            "Docker + Kubernetes for scalable lab provisioning"
+          ]
+        },
+        "results": {
+          "metrics": [
+            {
+              "label": "Active Students",
+              "value": "2,000+",
+              "improvement": "+300%",
+              "description": "Monthly active users on the platform"
+            },
+            {
+              "label": "Lab Completion Rate",
+              "value": "87%",
+              "improvement": "+42%",
+              "description": "Students completing assigned labs"
+            },
+            {
+              "label": "System Uptime",
+              "value": "99.8%",
+              "improvement": "Maintained",
+              "description": "Platform availability"
+            },
+            {
+              "label": "Avg Lab Spawn Time",
+              "value": "< 8s",
+              "improvement": "-75%",
+              "description": "Time to provision a new lab environment"
+            }
+          ],
+          "impact": "Reduced infrastructure costs by 40% through efficient resource pooling while increasing student engagement with hands-on labs"
+        },
+        "challenges": [
+          {
+            "title": "Scaling Lab Infrastructure",
+            "description": "Initial Docker setup couldn't handle 100+ concurrent lab sessions",
+            "solution": "Migrated to Kubernetes with auto-scaling, implemented resource pooling and lab session queuing",
+            "technologies": ["Kubernetes", "Docker", "Redis"],
+            "outcome": "Successfully scaled to 500+ concurrent labs with sub-10s spawn times"
+          },
+          {
+            "title": "Multi-Tenant Data Isolation",
+            "description": "Ensuring complete data separation between institutional clients",
+            "solution": "Implemented Row-Level Security (RLS) in PostgreSQL with subdomain-based tenant identification",
+            "technologies": ["PostgreSQL RLS", "Go middleware", "Redis caching"],
+            "outcome": "Zero data leakage incidents, passed SOC 2 Type II audit"
+          }
+        ],
+        "learnings": {
+          "technical": [
+            "Clean Architecture pays off massively in long-term maintainability",
+            "Go's concurrency model is perfect for real-time features like live labs",
+            "PostgreSQL RLS is powerful but requires careful planning and testing"
+          ],
+          "business": [
+            "B2B2C model requires flexible white-labeling from day one",
+            "Customer success team is critical for platform adoption",
+            "Pricing must account for variable resource consumption"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Examination System",
+      "description": "Enterprise-grade online examination platform with advanced AI-powered proctoring, real-time monitoring, and seamless SSO integration with CyberFort UMS.",
+      "longDescription": "Multi-tenant, scalable platform designed for conducting online exams with enterprise-level security and 5-phase AI proctoring. Supports 7 question types, 40+ analytics endpoints, and flexible enrollment methods.",
+      "technologies": [
+        "Go 1.24+",
+        "Fiber Framework",
+        "React 18",
+        "TypeScript",
+        "PostgreSQL 16",
+        "Redis 7",
+        "RabbitMQ 3",
+        "WebSocket"
+      ],
+      "keyFeatures": [
+        "5-Phase AI Proctoring - Browser lockdown, monitoring, detection, security, anti-cheat",
+        "7 Question Types - MCQ, True/False, Fill Blanks, Matching, Short Answer, Essay, Coding",
+        "40+ Analytics Endpoints - Exam, student, question, and violation analytics",
+        "Flexible Enrollment - Magic links, codes, CSV import, email, groups, UMS sync",
+        "Real-time WebSocket Communication - Live monitoring, instant alerts",
+        "Multi-tenant with complete data isolation",
+        "SSO Integration via CyberFort UMS with RS256 JWT"
+      ],
+      "category": "Full Stack / Examination Platform",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/ExaminationSystem",
+      "status": "completed",
+      "metrics": {
+        "tables": 40,
+        "apiEndpoints": 50,
+        "violationTypes": 13,
+        "questionTypes": 7
+      }
+    },
+    {
+      "id": 5,
+      "name": "CyberFort CTF (Arena)",
+      "description": "Next-generation enterprise CTF platform for cybersecurity training and competitions. Features sub-10 second challenge spawns, 500+ challenges, and unique multi-tenancy with white-label capabilities.",
+      "longDescription": "Enterprise-grade CTF platform positioning to compete with HackTheBox and TryHackMe. Built with Clean Architecture, comprehensive security, and designed for 10,000+ concurrent users with ML-powered skill assessment.",
+      "technologies": [
+        "Go 1.21+",
+        "Fiber v2",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL 15",
+        "Kubernetes",
+        "Docker",
+        "nsjail (Sandboxing)",
+        "gVisor",
+        "RabbitMQ"
+      ],
+      "keyFeatures": [
+        "Ultra-Fast Challenge Spawning - Sub-10 second deployments",
+        "500+ Challenges - Diverse cybersecurity scenarios",
+        "True Multi-Tenancy - White-label capabilities",
+        "Clean Architecture - SOLID principles throughout",
+        "Challenge Isolation - 5-layer security stack (K8s, Docker, nsjail, gVisor)",
+        "Regional Focus - INR/PKR pricing, localized content",
+        "AI-Powered Learning - Adaptive difficulty, personalized paths",
+        "Framework Alignment - MITRE ATT&CK, NIST NICE, CyBOK mapping"
+      ],
+      "category": "Full Stack / CTF Platform",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/cyberfort-ctf",
+      "status": "in-progress",
+      "metrics": {
+        "phases": 4,
+        "targetUsers": 10000,
+        "targetChallenges": 500,
+        "marketSize": "$14.27B"
+      }
+    },
+    {
+      "id": 6,
+      "name": "CyberFort UMS",
+      "description": "Production-ready enterprise User Management System providing centralized authentication and authorization for the CyberFort ecosystem. Features JWT RS256, MFA, RBAC, and comprehensive audit logging.",
+      "longDescription": "Full-stack monorepo with Go backend and React frontend. Provides enterprise-grade authentication, advanced RBAC with hierarchical roles, session management, and complete audit capabilities with Clean Architecture.",
+      "technologies": [
+        "Go 1.21+",
+        "Fiber v2 (Backend)",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL 15",
+        "Redis 7",
+        "Nginx (Proxy)",
+        "Docker Compose"
+      ],
+      "keyFeatures": [
+        "JWT Authentication - RS256 4096-bit RSA keys, JWKS endpoint",
+        "Multi-Factor Authentication - TOTP with QR code, 10 backup codes",
+        "Hierarchical RBAC - 8 default roles with 100+ permissions",
+        "Session Management - Multi-device support, device binding, trust levels",
+        "Audit Logging - Immutable audit trail for all events",
+        "Breach Detection - Have I Been Pwned API integration",
+        "60+ REST API Endpoints - Comprehensive endpoint coverage",
+        "Clean Architecture - 4-layer separation (Domain, Application, Infrastructure, Presentation)"
+      ],
+      "category": "Full Stack / Authentication Service",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/cyberfort-ums",
+      "status": "completed",
+      "metrics": {
+        "apiEndpoints": 60,
+        "useCases": 21,
+        "tables": 11,
+        "roles": 8
+      }
+    },
+    {
+      "id": 7,
+      "name": "CyberFort CertChain",
+      "description": "Blockchain-based certification and credential verification system. Enables secure, verifiable digital certificates for cybersecurity courses and achievements.",
+      "longDescription": "Integrates blockchain technology for secure, immutable credential management. Supports certificate generation, verification, and integration with academy learning records.",
+      "technologies": [
+        "Go",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "Blockchain (Smart Contracts)",
+        "Web3.js"
+      ],
+      "keyFeatures": [
+        "Blockchain-based certificates - Immutable credential records",
+        "Credential verification - Easy sharing and verification of achievements",
+        "Smart contracts - Automated certificate generation and validation",
+        "Integration with Academy - Certificate issuing upon course completion",
+        "Multi-credential support - Courses, assessments, achievements"
+      ],
+      "category": "Full Stack / Blockchain",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/cyberfort-certchain",
+      "status": "in-progress",
+      "metrics": {
+        "blockchainTypes": 1,
+        "integrations": 1
+      }
+    },
+    {
+      "id": 8,
+      "name": "Jimmy AI - Cybersecurity Tutor",
+      "description": "Voice-native AI-powered Socratic cybersecurity tutor using Google Gemini AI. Delivers interactive, personalized cybersecurity education through real-time voice conversations.",
+      "longDescription": "Advanced voice-native interface with Gemini's real-time audio capabilities. Features Socratic teaching method, custom course uploads, progress tracking, and multi-modal learning with diagrams and virtual terminals.",
+      "technologies": [
+        "React 19",
+        "TypeScript 5.0",
+        "Vite 4.4",
+        "Tailwind CSS 3.3",
+        "Google Gemini AI",
+        "Gemini 2.5 Flash (Audio)",
+        "Web Audio API",
+        "Three.js (Optional)"
+      ],
+      "keyFeatures": [
+        "Voice-Native Interface - Real-time bidirectional conversations",
+        "Socratic Teaching Method - Guides students to discover answers",
+        "AI Models - Gemini 2.5 Flash Audio, Gemini 3 Flash Preview, Gemini 2.5 Flash Image",
+        "Course Management - Built-in library + custom uploads",
+        "Interactive Tools - Virtual terminal, AI-generated diagrams, SOC dashboard",
+        "Personalization - Speech rate, tone adjustment, secondary language support",
+        "Multi-modal Learning - Voice, text, visual aids combined"
+      ],
+      "category": "AI/ML / Educational Tool",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/jimmy-ai",
+      "status": "completed",
+      "metrics": {
+        "aiModels": 3,
+        "languages": ["English", "Tamil", "Hindi", "Telugu"],
+        "components": "Multiple"
+      }
+    },
+    {
+      "id": 9,
+      "name": "NeoEduSuite",
+      "description": "Enterprise multi-tenant school management system for Indian educational institutions (1000+ students). Modular monolith with GST compliance, role-based access, and budget-optimized infrastructure at $28/month.",
+      "longDescription": "Production-ready SaaS platform with modern UI (Command Palette, glassmorphism), advanced RBAC, comprehensive fee management with GST compliance, and 95% cache hit rate performance.",
+      "technologies": [
+        "React 19.1",
+        "TypeScript 5.9+",
+        "Vite (Latest)",
+        "Node.js 18+",
+        "Express.js 4.21+",
+        "PostgreSQL 15+",
+        "Zustand 5.0+",
+        "React Query 5.90+",
+        "Tailwind CSS 4.1+"
+      ],
+      "keyFeatures": [
+        "Multi-Tenant Architecture - Subdomain-based routing with RLS",
+        "Advanced RBAC - Hierarchical roles using PostgreSQL ltree",
+        "GST-Compliant Fee System - Automated invoice generation with tax calculation",
+        "Student Management - Complete lifecycle from admission to alumni",
+        "Modern SaaS UI - Command Palette (Cmd+K), glassmorphism, dark mode",
+        "High Performance - 95% cache hit rate, <5ms API response times",
+        "Payment Gateway Integration - Razorpay, PayU, Paytm",
+        "Attendance & Communication - Real-time tracking, notifications"
+      ],
+      "category": "Full Stack / School Management",
+      "gitHubUrl": "https://github.com/cyber-fort-tech/NeoEduSuite",
+      "status": "completed",
+      "metrics": {
+        "tables": 53,
+        "storedProcedures": 100,
+        "cacheHitRate": "95%",
+        "apiResponseTime": "<5ms",
+        "infrastructure": "$28/month"
+      }
+    }
+  ],
+  "summary": {
+    "totalProjects": 9,
+    "byCategory": {
+      "Full Stack": 6,
+      "UI Library": 1,
+      "AI/ML": 1,
+      "Blockchain": 1
+    },
+    "byStatus": {
+      "completed": 7,
+      "in-progress": 2
+    },
+    "technologies": {
+      "backend": ["Go", "Node.js", "Express.js"],
+      "frontend": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+      "database": ["PostgreSQL"],
+      "infrastructure": ["Docker", "Kubernetes", "RabbitMQ", "Redis"]
+    }
+  }
+}
